@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Café des Verbes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #2c3e50; /* Dark slate (Chalkboard/Evening vibe) */
+            font-family: 'Playfair Display', serif;
+            background-image: radial-gradient(#34495e 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Café Awning Pattern */
+        .awning {
+            background: repeating-linear-gradient(
+                45deg,
+                #c0392b,
+                #c0392b 40px,
+                #ecf0f1 40px,
+                #ecf0f1 80px
+            );
+            height: 80px;
+            width: 100%;
+            border-bottom: 8px solid #a93226;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 20;
+        }
+        
+        .awning::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: radial-gradient(circle, #ecf0f1 10px, transparent 12px);
+            background-size: 30px 40px;
+            background-position: -5px -25px; 
+        }
+
+        /* Classy Menu Card Style */
+        .menu-card {
+            background-color: #fffcf5;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            margin-top: 20px;
+            transform: rotate(-1deg);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 2px solid #3e2723;
+            pointer-events: none;
+        }
+        
+        .menu-header {
+            text-align: center;
+            border-bottom: 3px double #3e2723;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+
+        .cursive-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #c0392b;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+            margin-bottom: -10px;
+            display: block;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 12px 10px;
+            border-bottom: 1px dotted #a1887f;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            position: relative;
+        }
+        
+        .menu-item:hover {
+            background-color: rgba(192, 57, 43, 0.05);
+            padding-left: 20px;
+            color: #c0392b;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item.completed .capitalize::after {
+            content: '✓';
+            color: #27ae60;
+            font-weight: bold;
+            margin-left: 8px;
+            font-family: sans-serif;
+        }
+
+        .price-tag {
+            font-family: 'Patrick Hand', cursive;
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        /* Chalkboard Style (Game Screen) */
+        .chalkboard {
+            background-color: #2c3e50;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23405366' stroke-width='1'%3E%3Cpath d='M769 229L1037 260.9M927 880L731 737 520 660 309 538 40 599 295 764 126 558 200 508 183 427 188 347 192 267 196 187 199 106 203 26 195 -53 188 -133 180 -213 173 -292 165 -372 158 -451 150 -531 143 -610 135 -689 128 -769 120 -848 113 -928 105 -1007 97 -1087 90 -1166 82 -1245 75 -1325 67 -1404 60 -1484 52 -1563 45 -1643 37 -1722 30 -1802 22 -1881 15 -1961 7 -2040 0 -2120'/%3E%3C/g%3E%3C/svg%3E");
+            border: 16px solid #5d4037;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border-radius: 6px;
+            color: #ecf0f1;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .btn-french {
+            background-color: #2980b9;
+            color: white;
+            transition: all 0.2s;
+            border-bottom: 4px solid #1a5276;
+        }
+        .btn-french:active {
+            transform: translateY(2px);
+            border-bottom: 0px;
+        }
+
+        /* Context Card Style */
+        .context-card {
+            background-color: #fdf6e3;
+            border: 8px solid #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transform: rotate(2deg);
+        }
+        .paper-clip {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #95a5a6;
+            border-radius: 15px;
+            z-index: 10;
+        }
+
+        /* Coffee Cup Progress Bar */
+        .coffee-cup-container {
+            width: 80px;
+            height: 90px;
+            position: relative;
+            margin: 0 auto;
+        }
+        .coffee-cup {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 4px solid #fff;
+            border-radius: 0 0 25px 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        .coffee-handle {
+            position: absolute;
+            right: -20px;
+            top: 20px;
+            width: 25px;
+            height: 40px;
+            border: 4px solid #fff;
+            border-left: none;
+            border-radius: 0 20px 20px 0;
+        }
+        .coffee-liquid {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #6d4c41;
+            transition: height 0.8s ease-in-out;
+            border-top: 3px solid #a1887f;
+        }
+        .mastery-line {
+            position: absolute;
+            bottom: 80%;
+            left: 0;
+            width: 100%;
+            border-top: 2px dashed #e74c3c;
+            z-index: 10;
+        }
+        
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+        }
+        .mic-active {
+            animation: pulse-red 1.5s infinite;
+            background-color: #c0392b !important;
+            border-color: #922b21 !important;
+        }
+
+        /* Error Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .shake-element {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            border-color: #e74c3c !important;
+        }
+
+        /* Steam Animation */
+        .steam {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            filter: blur(4px);
+            animation: steam 2s infinite;
+        }
+        .steam:nth-child(2) { animation-delay: 0.5s; left: 40%; }
+        .steam:nth-child(3) { animation-delay: 1s; left: 60%; }
+
+        @keyframes steam {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-40px) scale(2); opacity: 0; }
+        }
+
+        .blank-space {
+            border-bottom: 2px dashed #a0aec0;
+            color: #fbbf24;
+            padding: 0 10px;
+            display: inline-block;
+        }
+
+        /* Michelin Star Animation */
+        .michelin-star {
+            color: #e74c3c; /* Michelin Red */
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.3));
+            animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Login Overlay */
+        #login-screen {
+            background-color: rgba(44, 62, 80, 0.95);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Awning Header -->
+    <div class="awning"></div>
+    
+    <!-- Title Section -->
+    <header id="main-header" class="text-center py-6 px-4 relative">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-100 drop-shadow-md">
+            <span class="text-amber-500"><i class="fas fa-coffee mr-2"></i></span> Le Café des Verbes
+        </h1>
+        <p class="text-gray-400 mt-2 italic text-lg tracking-wide">~ French Grammar Practice ~</p>
+        
+        <!-- Michelin Rating Display -->
+        <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-sm p-2 rounded-lg border border-white/20 hidden md:block">
+            <div class="text-xs text-amber-200 uppercase tracking-widest text-center mb-1">Restaurant Rating</div>
+            <div id="michelin-display" class="flex justify-center space-x-1 text-2xl h-8">
+                <!-- Stars injected here -->
+                <span class="text-gray-500 text-sm italic self-center">No Stars Yet</span>
+            </div>
+            <!-- Student Name Display -->
+            <div id="student-name-display" class="text-xs text-white text-center mt-1 border-t border-white/20 pt-1 hidden">
+                Chef: <span class="font-bold"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="flex-grow container mx-auto px-4 pb-8 max-w-5xl relative">
+        
+        <!-- Login Screen Overlay -->
+        <div id="login-screen" class="absolute inset-0 z-50 flex flex-col items-center justify-center rounded-lg p-8 text-center h-full">
+            <div class="menu-card max-w-md w-full" style="transform: rotate(0deg); margin: 0;">
+                <h2 class="text-3xl font-bold mb-6 text-stone-800 font-serif">Bienvenue !</h2>
+                <p class="mb-4 text-stone-600">Please enter your name to start your shift at the café.</p>
+                <input type="text" id="student-name-input" placeholder="Your Name" 
+                       class="w-full p-4 border-2 border-amber-800 rounded mb-4 font-serif text-xl bg-amber-50 focus:outline-none focus:border-amber-600">
+                <button onclick="submitName()" class="w-full bg-amber-700 text-white font-bold py-3 px-6 rounded hover:bg-amber-800 transition">
+                    Commencer
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Screen -->
+        <div id="menu-screen" class="menu-card hidden">
+            
+            <div class="menu-header">
+                <span class="cursive-title">Menu du Jour</span>
+                <div class="text-stone-500 font-bold uppercase tracking-widest text-sm mt-2">Sélection des Verbes</div>
+                <div class="mt-2 text-xs text-stone-400">Master 3 verbs to earn a Michelin Star!</div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2 px-4" id="verb-list">
+                <!-- Verbs injected here by JS -->
+            </div>
+
+            <div class="mt-12 text-center text-stone-500 italic text-sm">
+                <i class="fas fa-asterisk text-xs align-top"></i> Notre spécialité: Les phrases complètes.
+                <br>
+                <span class="text-xs text-stone-400 mt-2 block">Veuillez autoriser l'accès au microphone.</span>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="hidden flex flex-col mt-4 w-full">
+            
+            <!-- Progress & Title Area -->
+            <div class="w-full flex justify-between items-end mb-6 px-6 text-white max-w-4xl mx-auto">
+                <div class="flex flex-col items-center">
+                    <div class="coffee-cup-container">
+                        <div class="steam"></div>
+                        <div class="steam"></div>
+                        <div class="steam"></div>
+                        <div class="coffee-handle"></div>
+                        <div class="coffee-cup">
+                            <div class="mastery-line"></div>
+                            <div id="coffee-level" class="coffee-liquid" style="height: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="text-xs font-bold text-gray-300 mt-2 tracking-widest">MAÎTRISE</div>
+                </div>
+                
+                <div class="text-right">
+                    <div class="text-amber-400 font-bold text-3xl font-serif" id="verb-title-display">MANGER</div>
+                    <div class="text-gray-400 text-lg italic font-serif">Présent de l'indicatif</div>
+                </div>
+            </div>
+
+            <!-- Main Game Grid -->
+            <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Left Column: Chalkboard & Interaction (Spans 2 cols on desktop) -->
+                <div class="md:col-span-2 flex flex-col items-center">
+                    
+                    <div class="chalkboard w-full p-8 text-center relative mb-6 min-h-[300px] flex flex-col justify-center items-center">
+                        
+                        <!-- Feedback Overlay -->
+                        <div id="feedback-overlay" class="absolute inset-0 z-20 hidden flex-col items-center justify-center bg-black bg-opacity-95 rounded text-white p-4">
+                            <i id="feedback-icon" class="fas fa-check-circle text-5xl mb-3"></i>
+                            <h3 id="feedback-text" class="text-2xl font-bold mb-2">Excellent!</h3>
+                            <p id="feedback-sub" class="text-lg text-gray-300 text-center"></p>
+                            
+                            <!-- Standard Next Button -->
+                            <button id="next-btn" onclick="nextRound()" class="mt-6 bg-white text-stone-900 px-8 py-3 rounded-full font-bold hover:bg-amber-100 transition shadow-lg">Continuer</button>
+                            
+                            <!-- Mastery/Finish Buttons -->
+                            <div id="finish-btn-group" class="hidden flex-col items-center mt-6">
+                                <p class="text-amber-400 mb-2 font-bold animate-pulse">Mastery Reached (80%)!</p>
+                                <p id="save-status" class="text-xs text-gray-400 mb-4"><i class="fas fa-spinner fa-spin"></i> Saving progress...</p>
+                                <button onclick="finishGame()" class="bg-amber-600 text-white px-8 py-3 rounded-full font-bold hover:bg-amber-700 transition shadow-lg flex items-center">
+                                    <i class="fas fa-home mr-2"></i> Retour au Menu
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Instruction Banner -->
+                        <div id="instruction-text" class="text-amber-300 font-serif italic text-xl mb-4 min-h-[1.8rem]">
+                            Étape 1 : Écrivez la phrase
+                        </div>
+
+                        <!-- Sentence Display -->
+                        <div id="sentence-container" class="text-3xl md:text-5xl mb-6 font-hand leading-relaxed">
+                            <!-- Injected via JS -->
+                            Je <span class="blank-space">...</span> une pomme.
+                        </div>
+                        
+                        <!-- Status -->
+                        <div id="status-message" class="mt-8 h-8 text-gray-300 text-lg font-bold"></div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="w-full grid grid-cols-1 gap-4 max-w-md relative">
+                        <!-- Step 1: Write -->
+                        <div id="write-section" class="flex space-x-2 mt-2">
+                            <input type="text" id="text-input" placeholder="Écrivez la phrase complète..." 
+                                   class="flex-grow p-4 rounded bg-white bg-opacity-95 border-2 border-stone-300 focus:border-amber-500 outline-none font-serif text-lg text-stone-800 transition shadow-lg"
+                                   autocomplete="off"
+                                   onkeypress="handleKeyPress(event)">
+                            <button onclick="checkTextStep()" class="bg-stone-600 text-white px-6 rounded hover:bg-stone-500 transition shadow-md border-b-4 border-stone-800 active:border-b-0 active:translate-y-1">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Speak -->
+                        <div id="speak-section" class="hidden">
+                            <button id="mic-btn" onclick="toggleListening()" class="w-full btn-french rounded-full py-5 text-xl shadow-lg flex items-center justify-center space-x-3 transition transform hover:scale-105 mb-2">
+                                <i class="fas fa-microphone-alt text-2xl"></i>
+                                <span id="mic-text">Parler</span>
+                            </button>
+                            <button onclick="forcePassStep2()" class="w-full bg-stone-300 text-stone-600 rounded-full py-2 text-sm hover:bg-stone-400 transition">
+                                <i class="fas fa-comment-slash mr-1"></i> Je n'ai pas de micro
+                            </button>
+                        </div>
+
+                        <!-- Helper Tools -->
+                        <div class="flex justify-between mt-4 px-2 items-center">
+                            <button onclick="returnToMenu()" class="text-gray-400 hover:text-white underline transition text-sm">
+                                <i class="fas fa-arrow-left"></i> Menu
+                            </button>
+                            <div class="flex space-x-4">
+                                <button onclick="giveUp()" class="text-red-400 hover:text-red-300 font-bold transition text-sm">
+                                    <i class="fas fa-times-circle"></i> Je ne sais pas
+                                </button>
+                                <button id="audio-help-btn" onclick="speakCorrectAnswer()" class="text-amber-400 hover:text-amber-200 font-bold transition text-sm flex items-center gap-2">
+                                    <i class="fas fa-volume-up"></i> Aide Audio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Visual Context Card -->
+                <div class="md:col-span-1 flex flex-col justify-start md:pt-10">
+                    <div class="context-card p-6 rounded relative text-center">
+                        <div class="paper-clip"></div> <!-- Paper clip aesthetic -->
+                        
+                        <div class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-4">Contexte</div>
+                        
+                        <div id="context-visual" class="text-8xl mb-6 transform hover:scale-110 transition duration-300 cursor-default">
+                            <!-- Emoji injected here -->
+                            🍎
+                        </div>
+                        
+                        <div class="border-t border-stone-300 w-16 mx-auto mb-4"></div>
+                        
+                        <div id="context-translation" class="text-stone-700 font-serif italic text-xl leading-relaxed">
+                            <!-- Translation injected here -->
+                            I am eating an apple.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="text-center py-4 text-gray-500 text-sm">
+        Fabriqué avec <i class="fas fa-heart text-red-400"></i> | Le Café des Verbes
+    </footer>
+
+    <script>
+        const apiKey = ""; // API Key injected at runtime
+        // **********************************************************
+        // TEACHER SETUP: Paste your Google Script Web App URL here
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbydPrnpuXWIa2-_3iSyLucbcJpUvtqaUfBmB7qkS5JBZq0883mzlesrX3yhXMGKS5O3ag/exec"; 
+        // **********************************************************
+
+        // --- Data: French Verbs ---
+        const verbs = {
+            'être': {
+                'je': { text: 'suis', sentence: 'Je ... très content.', translation: 'I am very happy.', visual: '😄' },
+                'tu': { text: 'es', sentence: 'Tu ... mon meilleur ami.', translation: 'You are my best friend.', visual: '🤝' },
+                'il': { text: 'est', sentence: 'Il ... médecin.', translation: 'He is a doctor.', visual: '👨‍⚕️' },
+                'elle': { text: 'est', sentence: 'Elle ... heureuse.', translation: 'She is happy.', visual: '😊' },
+                'on': { text: 'est', sentence: 'On ... fatigué.', translation: 'We (casual) are tired.', visual: '🥱' },
+                'Marie': { text: 'est', sentence: 'Marie ... ici.', translation: 'Marie is here.', visual: '👩' },
+                'nous': { text: 'sommes', sentence: 'Nous ... ici.', translation: 'We are here.', visual: '📍' },
+                'vous': { text: 'êtes', sentence: 'Vous ... gentils.', translation: 'You are kind.', visual: '🥰' },
+                'ils': { text: 'sont', sentence: 'Ils ... forts.', translation: 'They are strong.', visual: '💪' },
+                'elles': { text: 'sont', sentence: 'Elles ... belles.', translation: 'They are beautiful.', visual: '✨' },
+                'Les enfants': { text: 'sont', sentence: 'Les enfants ... calmes.', translation: 'The children are calm.', visual: '👶' }
+            },
+            'avoir': {
+                'je': { text: 'ai', sentence: "J'... un chien.", translation: 'I have a dog.', visual: '🐶' },
+                'tu': { text: 'as', sentence: 'Tu ... raison.', translation: 'You are right.', visual: '✅' },
+                'il': { text: 'a', sentence: 'Il ... chaud.', translation: 'He is hot.', visual: '🥵' },
+                'elle': { text: 'a', sentence: 'Elle ... un livre.', translation: 'She has a book.', visual: '📖' },
+                'on': { text: 'a', sentence: 'On ... faim.', translation: 'We (casual) are hungry.', visual: '😋' },
+                'Paul': { text: 'a', sentence: 'Paul ... une voiture.', translation: 'Paul has a car.', visual: '🚗' },
+                'nous': { text: 'avons', sentence: 'Nous ... faim.', translation: 'We are hungry.', visual: '😋' },
+                'vous': { text: 'avez', sentence: 'Vous ... soif.', translation: 'You are thirsty.', visual: '🥤' },
+                'ils': { text: 'ont', sentence: 'Ils ... peur.', translation: 'They are scared.', visual: '😱' },
+                'elles': { text: 'ont', sentence: 'Elles ... des stylos.', translation: 'They have pens.', visual: '🖊️' },
+                'Les élèves': { text: 'ont', sentence: 'Les élèves ... des questions.', translation: 'The students have questions.', visual: '🙋' }
+            },
+            'aller': {
+                'je': { text: 'vais', sentence: 'Je ... au parc.', translation: 'I am going to the park.', visual: '🌳' },
+                'tu': { text: 'vas', sentence: 'Tu ... à l\'école.', translation: 'You are going to school.', visual: '🏫' },
+                'il': { text: 'va', sentence: 'Il ... bien.', translation: 'He is doing well.', visual: '👍' },
+                'elle': { text: 'va', sentence: 'Elle ... là-bas.', translation: 'She is going over there.', visual: '👉' },
+                'on': { text: 'va', sentence: 'On ... au cinéma.', translation: 'We (casual) are going to the movies.', visual: '🎬' },
+                'Sophie': { text: 'va', sentence: 'Sophie ... vite.', translation: 'Sophie goes fast.', visual: '⚡' },
+                'nous': { text: 'allons', sentence: 'Nous ... au café.', translation: 'We are going to the cafe.', visual: '☕' },
+                'vous': { text: 'allez', sentence: 'Vous ... vite.', translation: 'You are going fast.', visual: '⚡' },
+                'ils': { text: 'vont', sentence: 'Ils ... voyager.', translation: 'They are going to travel.', visual: '✈️' },
+                'elles': { text: 'vont', sentence: 'Elles ... sortir.', translation: 'They are going to go out.', visual: '🚪' },
+                'Les parents': { text: 'vont', sentence: 'Les parents ... travailler.', translation: 'The parents are going to work.', visual: '💼' }
+            },
+            'manger': {
+                'je': { text: 'mange', sentence: 'Je ... une pomme.', translation: 'I am eating an apple.', visual: '🍎' },
+                'tu': { text: 'manges', sentence: 'Tu ... du pain.', translation: 'You are eating bread.', visual: '🥖' },
+                'il': { text: 'mange', sentence: 'Il ... de la soupe.', translation: 'He is eating soup.', visual: '🥣' },
+                'elle': { text: 'mange', sentence: 'Elle ... un gâteau.', translation: 'She is eating a cake.', visual: '🍰' },
+                'on': { text: 'mange', sentence: 'On ... bien ici.', translation: 'We eat well here.', visual: '😋' },
+                'Le chat': { text: 'mange', sentence: 'Le chat ... du poisson.', translation: 'The cat eats fish.', visual: '🐈' },
+                'nous': { text: 'mangeons', sentence: 'Nous ... le dîner.', translation: 'We are eating dinner.', visual: '🍽️' },
+                'vous': { text: 'mangez', sentence: 'Vous ... trop.', translation: 'You are eating too much.', visual: '🤢' },
+                'ils': { text: 'mangent', sentence: 'Ils ... des frites.', translation: 'They are eating fries.', visual: '🍟' },
+                'elles': { text: 'mangent', sentence: 'Elles ... du fromage.', translation: 'They are eating cheese.', visual: '🧀' },
+                'Les oiseaux': { text: 'mangent', sentence: 'Les oiseaux ... des graines.', translation: 'The birds are eating seeds.', visual: '🐦' }
+            },
+            'finir': {
+                'je': { text: 'finis', sentence: 'Je ... mon travail.', translation: 'I am finishing my work.', visual: '💼' },
+                'tu': { text: 'finis', sentence: 'Tu ... ton repas.', translation: 'You are finishing your meal.', visual: '🍽️' },
+                'il': { text: 'finit', sentence: 'Il ... la course.', translation: 'He is finishing the race.', visual: '🏁' },
+                'elle': { text: 'finit', sentence: 'Elle ... ses devoirs.', translation: 'She is finishing her homework.', visual: '📝' },
+                'on': { text: 'finit', sentence: 'On ... à midi.', translation: 'We finish at noon.', visual: '🕛' },
+                'Le film': { text: 'finit', sentence: 'Le film ... tard.', translation: 'The movie finishes late.', visual: '🎞️' },
+                'nous': { text: 'finissons', sentence: 'Nous ... le projet.', translation: 'We are finishing the project.', visual: '📊' },
+                'vous': { text: 'finissez', sentence: 'Vous ... bientôt.', translation: 'You are finishing soon.', visual: '⏳' },
+                'ils': { text: 'finissent', sentence: 'Ils ... de parler.', translation: 'They are finishing speaking.', visual: '🤫' },
+                'elles': { text: 'finissent', sentence: 'Elles ... la leçon.', translation: 'They are finishing the lesson.', visual: '👩‍🏫' },
+                'Les cours': { text: 'finissent', sentence: 'Les cours ... demain.', translation: 'Classes finish tomorrow.', visual: '📚' }
+            },
+            'prendre': {
+                'je': { text: 'prends', sentence: 'Je ... le bus.', translation: 'I am taking the bus.', visual: '🚌' },
+                'tu': { text: 'prends', sentence: 'Tu ... un café.', translation: 'You are having a coffee.', visual: '☕' },
+                'il': { text: 'prend', sentence: 'Il ... une photo.', translation: 'He is taking a photo.', visual: '📸' },
+                'elle': { text: 'prend', sentence: 'Elle ... son temps.', translation: 'She is taking her time.', visual: '⌚' },
+                'on': { text: 'prend', sentence: 'On ... le train.', translation: 'We take the train.', visual: '🚆' },
+                'Pierre': { text: 'prend', sentence: 'Pierre ... un stylo.', translation: 'Pierre takes a pen.', visual: '🖊️' },
+                'nous': { text: 'prenons', sentence: 'Nous ... le train.', translation: 'We are taking the train.', visual: '🚄' },
+                'vous': { text: 'prenez', sentence: 'Vous ... vos clés.', translation: 'You are taking your keys.', visual: '🔑' },
+                'ils': { text: 'prennent', sentence: 'Ils ... des notes.', translation: 'They are taking notes.', visual: '📝' },
+                'elles': { text: 'prennent', sentence: 'Elles ... le métro.', translation: 'They are taking the subway.', visual: '🚇' },
+                'Les touristes': { text: 'prennent', sentence: 'Les touristes ... des photos.', translation: 'The tourists take photos.', visual: '📷' }
+            },
+            'faire': {
+                'je': { text: 'fais', sentence: 'Je ... du sport.', translation: 'I am doing sports.', visual: '⚽' },
+                'tu': { text: 'fais', sentence: 'Tu ... tes devoirs.', translation: 'You are doing your homework.', visual: '📝' },
+                'il': { text: 'fait', sentence: 'Il ... beau.', translation: 'The weather is nice.', visual: '☀️' },
+                'elle': { text: 'fait', sentence: 'Elle ... un gâteau.', translation: 'She is making a cake.', visual: '🍰' },
+                'on': { text: 'fait', sentence: 'On ... la vaisselle.', translation: 'We are doing the dishes.', visual: '🍽️' },
+                'Maman': { text: 'fait', sentence: 'Maman ... les courses.', translation: 'Mom does the shopping.', visual: '🛒' },
+                'nous': { text: 'faisons', sentence: 'Nous ... la fête.', translation: 'We are partying.', visual: '🎉' },
+                'vous': { text: 'faites', sentence: 'Vous ... attention.', translation: 'You are being careful.', visual: '⚠️' },
+                'ils': { text: 'font', sentence: 'Ils ... du bruit.', translation: 'They are making noise.', visual: '📢' },
+                'elles': { text: 'font', sentence: 'Elles ... du vélo.', translation: 'They are biking.', visual: '🚲' },
+                'Mes amis': { text: 'font', sentence: 'Mes amis ... du ski.', translation: 'My friends are skiing.', visual: '🎿' }
+            },
+            'pouvoir': {
+                'je': { text: 'peux', sentence: 'Je ... venir.', translation: 'I can come.', visual: '👋' },
+                'tu': { text: 'peux', sentence: 'Tu ... le faire.', translation: 'You can do it.', visual: '✅' },
+                'il': { text: 'peut', sentence: 'Il ... sortir.', translation: 'He can go out.', visual: '🚪' },
+                'elle': { text: 'peut', sentence: 'Elle ... m\'aider.', translation: 'She can help me.', visual: '🆘' },
+                'on': { text: 'peut', sentence: 'On ... voir.', translation: 'We can see.', visual: '👀' },
+                'Le chien': { text: 'peut', sentence: 'Le chien ... courir.', translation: 'The dog can run.', visual: '🐕' },
+                'nous': { text: 'pouvons', sentence: 'Nous ... gagner.', translation: 'We can win.', visual: '🏆' },
+                'vous': { text: 'pouvez', sentence: 'Vous ... partir.', translation: 'You can leave.', visual: '🚶' },
+                'ils': { text: 'peuvent', sentence: 'Ils ... voir.', translation: 'They can see.', visual: '👀' },
+                'elles': { text: 'peuvent', sentence: 'Elles ... jouer.', translation: 'They can play.', visual: '🎮' },
+                'Les filles': { text: 'peuvent', sentence: 'Les filles ... chanter.', translation: 'The girls can sing.', visual: '🎤' }
+            },
+            'vouloir': {
+                'je': { text: 'veux', sentence: 'Je ... un café.', translation: 'I want a coffee.', visual: '☕' },
+                'tu': { text: 'veux', sentence: 'Tu ... dormir.', translation: 'You want to sleep.', visual: '😴' },
+                'il': { text: 'veut', sentence: 'Il ... manger.', translation: 'He wants to eat.', visual: '🍽️' },
+                'elle': { text: 'veut', sentence: 'Elle ... partir.', translation: 'She wants to leave.', visual: '👋' },
+                'on': { text: 'veut', sentence: 'On ... de l\'eau.', translation: 'We want water.', visual: '💧' },
+                'Papa': { text: 'veut', sentence: 'Papa ... lire.', translation: 'Dad wants to read.', visual: '📰' },
+                'nous': { text: 'voulons', sentence: 'Nous ... rester.', translation: 'We want to stay.', visual: '🛑' },
+                'vous': { text: 'voulez', sentence: 'Vous ... payer.', translation: 'You want to pay.', visual: '💳' },
+                'ils': { text: 'veulent', sentence: 'Ils ... savoir.', translation: 'They want to know.', visual: '💡' },
+                'elles': { text: 'veulent', sentence: 'Elles ... lire.', translation: 'They want to read.', visual: '📖' },
+                'Les gens': { text: 'veulent', sentence: 'Les gens ... la paix.', translation: 'People want peace.', visual: '🕊️' }
+            },
+            'parler': {
+                'je': { text: 'parle', sentence: 'Je ... français.', translation: 'I speak French.', visual: '🇫🇷' },
+                'tu': { text: 'parles', sentence: 'Tu ... trop fort.', translation: 'You are speaking too loud.', visual: '🔊' },
+                'il': { text: 'parle', sentence: 'Il ... à Marie.', translation: 'He is speaking to Marie.', visual: '👩' },
+                'elle': { text: 'parle', sentence: 'Elle ... doucement.', translation: 'She speaks softly.', visual: '🤫' },
+                'on': { text: 'parle', sentence: 'On ... anglais.', translation: 'English is spoken (We speak English).', visual: '🇬🇧' },
+                'Le prof': { text: 'parle', sentence: 'Le prof ... beaucoup.', translation: 'The teacher talks a lot.', visual: '👨‍🏫' },
+                'nous': { text: 'parlons', sentence: 'Nous ... ensemble.', translation: 'We are speaking together.', visual: '👥' },
+                'vous': { text: 'parlez', sentence: 'Vous ... bien.', translation: 'You speak well.', visual: '👌' },
+                'ils': { text: 'parlent', sentence: 'Ils ... anglais.', translation: 'They speak English.', visual: '🇬🇧' },
+                'elles': { text: 'parlent', sentence: 'Elles ... de tout.', translation: 'They speak about everything.', visual: '🌍' },
+                'Les voisins': { text: 'parlent', sentence: 'Les voisins ... fort.', translation: 'The neighbors talk loudly.', visual: '🏘️' }
+            }
+        };
+
+        // --- Game State ---
+        let state = {
+            studentName: null,
+            currentVerb: null,
+            currentPronoun: null,
+            deck: [], 
+            progress: 0, 
+            isListening: false,
+            step: 'write',
+            masteredVerbs: [] // Loaded from local storage
+        };
+
+        // --- Audio Context & Helper Functions ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playNote(freq, type, duration, detune = 0, gainVal = 0.1) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            osc.detune.value = detune;
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playAccordionChord(rootFreq) {
+            playNote(rootFreq, 'triangle', 0.8, 0, 0.15);
+            playNote(rootFreq, 'triangle', 0.8, 5, 0.15); 
+            playNote(rootFreq, 'triangle', 0.8, -5, 0.15); 
+            const thirdFreq = rootFreq * 1.2599; 
+            playNote(thirdFreq, 'triangle', 0.8, 0, 0.1);
+            const fifthFreq = rootFreq * 1.4983;
+            playNote(fifthFreq, 'triangle', 0.8, 0, 0.1);
+        }
+
+        function playCorrectSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            playAccordionChord(523.25); // C5
+        }
+
+        function playIncorrectSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            playNote(150, 'square', 0.2, 0, 0.1);
+            setTimeout(() => playNote(120, 'square', 0.3, 0, 0.1), 100);
+        }
+
+        function playWinFanfare() {
+             if (audioCtx.state === 'suspended') audioCtx.resume();
+             playAccordionChord(523.25); 
+             setTimeout(() => playAccordionChord(659.25), 200); 
+             setTimeout(() => playAccordionChord(783.99), 400); 
+             setTimeout(() => playAccordionChord(1046.50), 600); 
+        }
+
+        // Helper: Convert Base64 to Uint8Array
+        function base64ToUint8Array(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes;
+        }
+
+        function pcm16ToWav(pcmData, sampleRate) {
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const byteRate = sampleRate * numChannels * bitsPerSample / 8;
+            const blockAlign = numChannels * bitsPerSample / 8;
+            const wavData = new ArrayBuffer(44 + pcmData.length);
+            const view = new DataView(wavData);
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcmData.length, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); 
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bitsPerSample, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcmData.length, true);
+
+            const pcmView = new Uint8Array(wavData, 44);
+            pcmView.set(pcmData);
+            return wavData;
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        async function speakText(text) {
+            const btn = document.getElementById('audio-help-btn');
+            let originalContent = '';
+            
+            if(btn) {
+                originalContent = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+                btn.disabled = true;
+                btn.classList.add('opacity-75');
+            }
+
+            try {
+                // Try Gemini API first
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: text }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: {
+                                    voiceName: "Aoede" 
+                                }
+                            }
+                        }
+                    }
+                };
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error('API Error');
+
+                const data = await response.json();
+                const inlineData = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+                
+                if (inlineData) {
+                    const pcmData = base64ToUint8Array(inlineData.data);
+                    const sampleRate = 24000; 
+                    const wavBytes = pcm16ToWav(pcmData, sampleRate);
+                    const blob = new Blob([wavBytes], { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(blob);
+                    const audio = new Audio(audioUrl);
+                    await audio.play();
+                } else {
+                    throw new Error('No audio data');
+                }
+
+            } catch (e) {
+                console.error("Gemini TTS failed", e);
+                // Fallback removed as requested
+            } finally {
+                if(btn) {
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-75');
+                }
+            }
+        }
+
+        // --- Speech Recognition ---
+        let recognition;
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'fr-FR';
+            recognition.continuous = false;
+            recognition.interimResults = true;
+
+            recognition.onstart = () => {
+                state.isListening = true;
+                updateMicUI(true);
+                document.getElementById('status-message').innerText = "...";
+            };
+
+            recognition.onend = () => {
+                state.isListening = false;
+                updateMicUI(false);
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('status-message').innerText = `"${transcript}"`;
+                if (event.results[0].isFinal) checkVoiceStep(transcript);
+            };
+
+            recognition.onerror = (event) => {
+                state.isListening = false;
+                updateMicUI(false);
+                console.log("Speech Error: ", event.error);
+                
+                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                     // Auto-skip if blocked (e.g. Google Sites iframe)
+                     setStatus("Microphone bloqué. Validation automatique...", "text-amber-500");
+                     setTimeout(() => {
+                         const data = verbs[state.currentVerb][state.currentPronoun];
+                         const targetSentence = data.sentence.replace('...', data.text);
+                         finishRound(true, targetSentence);
+                     }, 1500);
+                } else {
+                    setStatus("Erreur micro. Essayez encore.", "text-red-400");
+                }
+            };
+        }
+
+        // --- Game Logic ---
+
+        function init() {
+            // Load progress from local storage
+            const saved = localStorage.getItem('cafe_des_verbes_mastery');
+            if (saved) {
+                state.masteredVerbs = JSON.parse(saved);
+            }
+            // Check for student name
+            const savedName = localStorage.getItem('cafe_des_verbes_student');
+            if(savedName) {
+                state.studentName = savedName;
+                document.getElementById('student-name-input').value = savedName;
+            }
+
+            renderMenu();
+            renderMichelinStars();
+            loadVoices();
+        }
+
+        function submitName() {
+            const input = document.getElementById('student-name-input');
+            const name = input.value.trim();
+            if(!name) {
+                alert("Please enter a name.");
+                return;
+            }
+            state.studentName = name;
+            localStorage.setItem('cafe_des_verbes_student', name);
+            
+            // Resume Audio Context on this user gesture (prevents audio issues later)
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            // UI Feedback
+            const btn = document.querySelector('#login-screen button');
+            btn.innerText = "Accès au micro...";
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-wait');
+
+            // Attempt to trigger microphone permission immediately
+            if (recognition) {
+                // Save original handlers
+                const originalOnStart = recognition.onstart;
+                const originalOnError = recognition.onerror;
+                const originalOnEnd = recognition.onend;
+
+                // Temporary handlers for permission check
+                recognition.onstart = () => {
+                    recognition.stop(); // Permission granted, stop immediately
+                    restoreHandlers();
+                    transitionToMenu();
+                };
+
+                recognition.onerror = (event) => {
+                    console.log("Mic check failed/denied (game will continue):", event.error);
+                    // Even if denied/error, proceed to menu so they can play (typing mode)
+                    restoreHandlers();
+                    transitionToMenu();
+                };
+                
+                // Prevent game state logic from firing during this check
+                recognition.onend = () => {};
+
+                function restoreHandlers() {
+                    recognition.onstart = originalOnStart;
+                    recognition.onerror = originalOnError;
+                    recognition.onend = originalOnEnd;
+                }
+
+                try {
+                    recognition.start();
+                } catch(e) {
+                    console.error("Mic start error during check", e);
+                    restoreHandlers();
+                    transitionToMenu();
+                }
+            } else {
+                // No recognition supported, just go to menu
+                transitionToMenu();
+            }
+        }
+
+        function transitionToMenu() {
+            // UI Transition
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('menu-screen').classList.remove('hidden');
+            
+            // Show name in header
+            const display = document.getElementById('student-name-display');
+            if(display) {
+                display.querySelector('span').innerText = state.studentName;
+                display.classList.remove('hidden');
+            }
+        }
+
+        function renderMenu() {
+            const list = document.getElementById('verb-list');
+            list.innerHTML = ""; 
+            
+            Object.keys(verbs).forEach(verb => {
+                const div = document.createElement('div');
+                div.className = "menu-item";
+                
+                // Check if mastered
+                const isMastered = state.masteredVerbs.includes(verb);
+                if (isMastered) div.classList.add('completed');
+
+                const type = (['être', 'avoir', 'aller', 'faire'].includes(verb)) ? 'Irrégulier' : '1er Groupe';
+                
+                div.innerHTML = `
+                    <span class="capitalize font-bold font-serif relative">
+                        ${verb}
+                    </span>
+                    <span class="price-tag hidden md:inline border-b border-dotted border-stone-400 flex-grow mx-2"></span>
+                    <span class="price-tag">
+                        ${isMastered ? '<i class="fas fa-star text-yellow-500"></i>' : type}
+                    </span>
+                `;
+                div.onclick = () => startGame(verb);
+                list.appendChild(div);
+            });
+        }
+
+        function renderMichelinStars() {
+            const container = document.getElementById('michelin-display');
+            const starCount = Math.floor(state.masteredVerbs.length / 3);
+            
+            if (starCount === 0) {
+                container.innerHTML = '<span class="text-gray-400 text-sm italic self-center">No Stars Yet</span>';
+                return;
+            }
+
+            container.innerHTML = "";
+            for (let i = 0; i < starCount; i++) {
+                const iTag = document.createElement('i');
+                iTag.className = "fas fa-star michelin-star";
+                container.appendChild(iTag);
+            }
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startGame(verb) {
+            state.currentVerb = verb;
+            state.progress = 0;
+            
+            const availableSubjects = Object.keys(verbs[verb]);
+            state.deck = shuffleArray([...availableSubjects]);
+            
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('main-header').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('verb-title-display').innerText = verb.toUpperCase();
+            
+            updateCoffeeCup();
+            nextRound();
+        }
+
+        function nextRound() {
+            if (state.progress >= 80) {
+                showMasteryScreen();
+                return;
+            }
+
+            document.getElementById('feedback-overlay').classList.add('hidden');
+            document.getElementById('feedback-overlay').classList.remove('flex');
+            document.getElementById('finish-btn-group').classList.add('hidden');
+            document.getElementById('next-btn').classList.remove('hidden');
+            
+            // Reshuffle if empty
+            if (state.deck.length === 0) {
+                const availableSubjects = Object.keys(verbs[state.currentVerb]);
+                state.deck = shuffleArray([...availableSubjects]);
+            }
+
+            state.currentPronoun = state.deck.shift();
+            
+            // Get data
+            const data = verbs[state.currentVerb][state.currentPronoun];
+            
+            // Render Sentence with blank
+            const container = document.getElementById('sentence-container');
+            const parts = data.sentence.split('...');
+            container.innerHTML = `${parts[0]}<span class="blank-space">...</span>${parts[1] || ''}`;
+
+            // Render Context Card
+            document.getElementById('context-visual').innerText = data.visual;
+            document.getElementById('context-translation').innerText = data.translation;
+
+            // Initialize Step 1
+            setStep('write');
+        }
+
+        function setStep(stepName) {
+            state.step = stepName;
+            const writeSec = document.getElementById('write-section');
+            const speakSec = document.getElementById('speak-section');
+            const instructions = document.getElementById('instruction-text');
+            const input = document.getElementById('text-input');
+            const status = document.getElementById('status-message');
+
+            status.innerText = "";
+            input.classList.remove('shake-element', 'border-red-400');
+
+            if (stepName === 'write') {
+                writeSec.classList.remove('hidden');
+                speakSec.classList.add('hidden');
+                instructions.innerText = "Étape 1 : Écrivez la phrase complète.";
+                input.value = "";
+                input.disabled = false;
+                input.classList.remove('bg-green-100', 'text-green-800');
+                input.focus();
+            } else if (stepName === 'speak') {
+                writeSec.classList.remove('hidden');
+                speakSec.classList.remove('hidden');
+                instructions.innerText = "Étape 2 : Super ! Maintenant, prononcez la phrase.";
+                
+                const data = verbs[state.currentVerb][state.currentPronoun];
+                const fullSentence = data.sentence.replace('...', data.text);
+                input.value = fullSentence;
+                input.disabled = true;
+                input.classList.add('bg-green-100', 'text-green-800');
+            }
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') checkTextStep();
+        }
+
+        // --- Step 1 Validation ---
+        function checkTextStep() {
+            const input = document.getElementById('text-input');
+            const userText = input.value;
+            if(userText.trim() === "") return;
+
+            const data = verbs[state.currentVerb][state.currentPronoun];
+            const targetSentence = data.sentence.replace('...', data.text);
+            
+            if (normalizeString(userText).includes(normalizeString(targetSentence))) {
+                playCorrectSound();
+                setStep('speak');
+            } else {
+                handleRetry(input);
+            }
+        }
+
+        // --- Step 2 Validation ---
+        function checkVoiceStep(transcript) {
+            if (state.isListening) recognition.stop();
+
+            const data = verbs[state.currentVerb][state.currentPronoun];
+            const targetSentence = data.sentence.replace('...', data.text);
+
+            if (normalizeString(transcript).includes(normalizeString(targetSentence))) {
+                finishRound(true, targetSentence);
+            } else {
+                playIncorrectSound();
+                setStatus("Pas tout à fait. Essayez encore !", "text-amber-400");
+                const btn = document.getElementById('mic-btn');
+                btn.classList.add('shake-element');
+                setTimeout(() => btn.classList.remove('shake-element'), 500);
+            }
+        }
+
+        function handleRetry(element) {
+            playIncorrectSound();
+            element.classList.add('shake-element', 'border-red-400');
+            setStatus("Incorrect. Essayez encore !", "text-red-400");
+            setTimeout(() => {
+                element.classList.remove('shake-element', 'border-red-400');
+            }, 500);
+        }
+
+        function setStatus(msg, colorClass) {
+            const el = document.getElementById('status-message');
+            el.innerText = msg;
+            el.className = `mt-8 h-8 text-lg font-bold ${colorClass}`;
+        }
+
+        function giveUp() {
+            const data = verbs[state.currentVerb][state.currentPronoun];
+            const targetSentence = data.sentence.replace('...', data.text);
+            finishRound(false, targetSentence);
+        }
+        
+        function forcePassStep2() {
+            const data = verbs[state.currentVerb][state.currentPronoun];
+            const targetSentence = data.sentence.replace('...', data.text);
+            finishRound(true, targetSentence);
+        }
+
+        function finishRound(success, correctAnswer) {
+            const overlay = document.getElementById('feedback-overlay');
+            const title = document.getElementById('feedback-text');
+            const sub = document.getElementById('feedback-sub');
+            const icon = document.getElementById('feedback-icon');
+            const nextBtn = document.getElementById('next-btn');
+
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            if (success) {
+                // Slower progression due to more questions (approx 11 questions total)
+                state.progress = Math.min(100, state.progress + 12); 
+                playCorrectSound();
+                title.innerText = "Excellent !";
+                title.className = "text-3xl font-bold mb-2 text-green-400 font-serif";
+                icon.className = "fas fa-check-circle text-5xl mb-3 text-green-500";
+                sub.innerHTML = `<span class="text-white font-serif italic text-xl">"${correctAnswer}"</span>`;
+            } else {
+                state.progress = Math.max(0, state.progress - 5);
+                playIncorrectSound();
+                
+                let reinsertIndex = Math.min(state.deck.length, 1);
+                state.deck.splice(reinsertIndex, 0, state.currentPronoun);
+
+                title.innerText = "Dommage...";
+                title.className = "text-2xl font-bold mb-2 text-red-400 font-serif";
+                icon.className = "fas fa-times-circle text-5xl mb-3 text-red-500";
+                sub.innerHTML = `La bonne réponse est : <br><span class="text-white font-bold text-xl mt-2 block font-serif italic">"${correctAnswer}"</span>`;
+                
+                speakText(correctAnswer);
+            }
+            updateCoffeeCup();
+        }
+
+        // --- GOOGLE SHEET CONNECTION ---
+        async function submitDataToSheet() {
+            if (!GOOGLE_SCRIPT_URL) {
+                console.log("No Google Script URL provided.");
+                return;
+            }
+
+            const payload = {
+                name: state.studentName || "Anonymous",
+                verb: state.currentVerb,
+                status: "Mastered"
+            };
+
+            const statusEl = document.getElementById('save-status');
+            statusEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving progress...';
+
+            try {
+                // Use no-cors to avoid CORS errors (standard for Sheets logging)
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', 
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                statusEl.innerHTML = '<i class="fas fa-check text-green-500"></i> Progress saved!';
+            } catch (error) {
+                console.error("Error saving to sheet:", error);
+                statusEl.innerHTML = '<i class="fas fa-exclamation-triangle text-amber-500"></i> Save failed (check internet)';
+            }
+        }
+
+        function showMasteryScreen() {
+            const overlay = document.getElementById('feedback-overlay');
+            const title = document.getElementById('feedback-text');
+            const sub = document.getElementById('feedback-sub');
+            const icon = document.getElementById('feedback-icon');
+            const nextBtn = document.getElementById('next-btn');
+            const finishBtnGroup = document.getElementById('finish-btn-group');
+
+            // Save Mastery Status locally
+            if (!state.masteredVerbs.includes(state.currentVerb)) {
+                state.masteredVerbs.push(state.currentVerb);
+                localStorage.setItem('cafe_des_verbes_mastery', JSON.stringify(state.masteredVerbs));
+            }
+
+            // --- SEND TO GOOGLE SHEET ---
+            submitDataToSheet();
+
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            
+            // Hide normal continue button, show Menu button
+            nextBtn.classList.add('hidden');
+            finishBtnGroup.classList.remove('hidden');
+            finishBtnGroup.classList.add('flex');
+
+            playWinFanfare();
+
+            title.innerText = "Félicitations !";
+            title.className = "text-4xl font-bold mb-2 text-amber-400 font-cursive";
+            icon.className = "fas fa-trophy text-6xl mb-4 text-amber-400";
+            sub.innerHTML = `Vous maîtrisez le verbe <span class="uppercase font-bold text-amber-200">${state.currentVerb}</span> !`;
+        }
+
+        function updateCoffeeCup() {
+            const liquid = document.getElementById('coffee-level');
+            liquid.style.height = `${state.progress}%`;
+            if (state.progress >= 80) liquid.style.backgroundColor = "#5d4037";
+        }
+        
+        function finishGame() {
+             returnToMenu();
+        }
+
+        function toggleListening() {
+            if (!recognition) return;
+            if (state.isListening) {
+                recognition.stop();
+            } else {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                recognition.start();
+            }
+        }
+
+        function updateMicUI(active) {
+            const btn = document.getElementById('mic-btn');
+            const txt = document.getElementById('mic-text');
+            if (active) {
+                btn.classList.add('mic-active');
+                txt.innerText = "...";
+                btn.classList.replace('btn-french', 'bg-red-600');
+            } else {
+                btn.classList.remove('mic-active');
+                txt.innerText = "Parler";
+                btn.classList.add('btn-french');
+            }
+        }
+
+        function normalizeString(str) {
+            return str.toLowerCase()
+                      .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"")
+                      .normalize("NFD").replace(/[\u0300-\u036f]/g, "") 
+                      .trim();
+        }
+        
+        function speakCorrectAnswer() {
+            const data = verbs[state.currentVerb][state.currentPronoun];
+            const phrase = data.sentence.replace('...', data.text);
+            speakText(phrase);
+        }
+
+        function returnToMenu() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('main-header').classList.remove('hidden');
+            document.getElementById('menu-screen').classList.remove('hidden');
+            
+            // Re-render menu to update stars/checks
+            renderMenu();
+            renderMichelinStars();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
